@@ -86,8 +86,7 @@ void handleSensorApi() {
 }
 
 void handleNotFound() {
-    server.send(
-        404,
+        server.send(404,
         "application/json",
         "{\"error\":\"Not found\"}"
     );
@@ -95,6 +94,7 @@ void handleNotFound() {
 
 void setup() {
     Serial.begin(115200);
+    Serial.setTxTimeoutMs(0);
     delay(1000);
 
     // initialize i2c
@@ -187,25 +187,27 @@ void loop() {
         float humidity = bme.readHumidity();
         float pressure = bme.readPressure() / 100.0F;
 
-        // show wifi status and ip
-        Serial.print("Wi-Fi status: ");
-        Serial.println(WiFi.status());
+        if (Serial) {
+            // show wifi status and ip
+            Serial.print("Wi-Fi status: ");
+            Serial.println(WiFi.status());
 
-        Serial.print("ESP32 IP address: ");
-        Serial.println(WiFi.localIP());
+            Serial.print("ESP32 IP address: ");
+            Serial.println(WiFi.localIP());
 
-        // print values to serial monitor
-        Serial.print("Temperature: ");
-        Serial.print(temperature, 2);
-        Serial.println(" C");
+            // print values to serial monitor
+            Serial.print("Temperature: ");
+            Serial.print(temperature, 2);
+            Serial.println(" C");
 
-        Serial.print("Humidity: ");
-        Serial.print(humidity, 2);
-        Serial.println(" % RH");
+            Serial.print("Humidity: ");
+            Serial.print(humidity, 2);
+            Serial.println(" % RH");
 
-        Serial.print("Pressure: ");
-        Serial.print(pressure, 2);
-        Serial.println(" hPa");
+            Serial.print("Pressure: ");
+            Serial.print(pressure, 2);
+            Serial.println(" hPa");
+        }
 
         // update oled
         showSensorData(temperature, humidity, pressure);
