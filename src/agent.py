@@ -13,13 +13,13 @@ class Agent:
 
     def __init__(self, registry: ToolRegistry, confirm: Callable[[str], bool] | None = None) -> None:
         self.registry = registry
-        self.confirm = confirm or (lambda: question: False)
+        self.confirm = confirm or (lambda question: False)
     
     def run_task(self, user_input: str) -> str:
         """Run a comand and return text for user. Never raises"""
 
         try:
-            name, args = parse_command(line)
+            name, args = parse_command(user_input)
             tool = self.registry.get(name)
 
             if tool.requires_confirmation:
@@ -30,7 +30,7 @@ class Agent:
             result = self.registry.execute(name, args)
 
         except (ParseError, ToolError) as e:
-            logger.warning("Command failed: %r (%s)", line, e)
+            logger.warning("Command failed: %r (%s)", user_input, e)
             return f"Error: {e}"
 
         logger.info("Executed: %s %s -> %s", name, args, result)
