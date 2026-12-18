@@ -16,7 +16,7 @@ class Tool:
     description: str
     parameters: dict[str, Any]
     func: Callable[..., Any]
-    reguires_confirmation: bool = False
+    requires_confirmation: bool = False
 
 class ToolRegistry:
     """Stores tools and executes them safely."""
