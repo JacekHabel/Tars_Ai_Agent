@@ -13,7 +13,7 @@ class Agent:
 
     def __init__(self, registry: ToolRegistry, confirm: Callable[[str], bool] | None = None) -> None:
         self.registry = registry
-        self.confirm = confirm or (lambda: question: False)
+        self.confirm = confirm or (lambda question: False)
     
     def run_task(self, user_input: str) -> str:
         """Run a comand and return text for user. Never raises"""
