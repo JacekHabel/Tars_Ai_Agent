@@ -1,4 +1,4 @@
-"""Turns a text command into a tool name and it's atguments."""
+"""Turns a text command into a tool name and it's arguments."""
 
 import json
 from typing import Any
