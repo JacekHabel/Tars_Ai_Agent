@@ -19,7 +19,7 @@ class OllamaClient:
     def chat(
         self,
         messages: list[dict[str, Any]],
-        tools: List[dict[str, Any]] | None = None
+        tools: list[dict[str, Any]] | None = None
     ) -> dict[str, Any]:
         """Send the conversation and return the assistant message (a dict)."""
         
