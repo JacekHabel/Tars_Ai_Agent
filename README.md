@@ -24,10 +24,10 @@ Speech -> Whisper -> text -> Qwen3 8B -> tool selection -> validation -> Python 
 
 | Stage | Description | Status |
 |-------|-------------|--------|
-| 1 | Basic agent: tool registry, validation, text commands | In progress  |
+| 1 | Basic agent: tool registry, validation, text commands | Done  |
 | 2 | Google Calendar integration | Planned |
-| 3 | ESP32-C3 + BME280 sensor | In progress |
-| 4 | Qwen3 8B via Ollama | Planned |
+| 3 | ESP32-C3 + BME280 sensor | Finalizing |
+| 4 | Qwen3 8B via Ollama | In Progress |
 | 5 | Voice input (Whisper) | Planned |
 | 6 | Tests, error handling, documentation | Planned |
 
